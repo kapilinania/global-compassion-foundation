@@ -72,35 +72,68 @@
             background: #0a0f0c;
         }
 
-        /* Background photo layer */
+        /* Background photo container + 5 synced auto-crossfading layers */
         .hero-bg-photo {
             position: absolute;
             inset: 0;
-            background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=90&w=1600&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center 30%;
-            transform: scale(1.04);
+            overflow: hidden;
+            transform: scale(1.03);
             animation: heroBgPan 18s ease-in-out infinite alternate;
+        }
+
+        .hero-bg-layer {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center center;
+            opacity: 0;
+            transition: opacity 1.1s ease-in-out;
+        }
+
+        .hero-bg-layer.active {
+            opacity: 1;
         }
 
         @keyframes heroBgPan {
             from {
-                transform: scale(1.04) translateX(0);
+                transform: scale(1.03) translateX(0);
             }
 
             to {
-                transform: scale(1.07) translateX(-18px);
+                transform: scale(1.06) translateX(-14px);
             }
         }
 
-        /* Dark gradient overlay — left heavy, right lighter */
+        /* Balanced sunlit emerald gradient overlay — readable text without darkening the scene */
         .hero-overlay {
             position: absolute;
             inset: 0;
             background: linear-gradient(105deg,
-                    rgba(5, 10, 7, 0.93) 0%,
-                    rgba(5, 18, 10, 0.82) 45%,
-                    rgba(5, 18, 10, 0.45) 100%);
+                    rgba(10, 32, 22, 0.78) 0%,
+                    rgba(12, 38, 26, 0.48) 48%,
+                    rgba(12, 38, 26, 0.14) 100%);
+        }
+
+        @media (max-width: 959px) {
+            .hero-v5 {
+                min-height: auto;
+                padding: 2.25rem 0 3rem;
+            }
+
+            .hero-bg-layer {
+                background-position: 62% center;
+            }
+
+            .hero-overlay {
+                background: linear-gradient(180deg,
+                        rgba(10, 30, 21, 0.24) 0%,
+                        rgba(10, 30, 21, 0.58) 42%,
+                        rgba(8, 24, 17, 0.84) 100%);
+            }
+
+            .hv5-scroll-hint {
+                display: none !important;
+            }
         }
 
         /* Accent colour sweep — bottom-left */
@@ -225,25 +258,25 @@
         /* Main headline */
         .hv5-headline {
             font-family: var(--font-heading);
-            font-size: clamp(2.6rem, 6vw, 4.4rem);
+            font-size: clamp(2.4rem, 6vw, 4.4rem);
             font-weight: 800;
             line-height: 1.08;
             color: #ffffff;
             letter-spacing: -0.025em;
             margin-bottom: 1.5rem;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
             opacity: 0;
             animation: hv5FadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
         }
 
         .hv5-headline .line-accent {
             display: inline-block;
-            color: transparent;
-            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.35);
+            color: #fbbf24;
             font-style: italic;
         }
 
         .hv5-headline .line-green {
-            color: #34d399;
+            color: #6ee7b7;
             font-style: italic;
         }
 
@@ -254,8 +287,9 @@
         /* Subheadline */
         .hv5-sub {
             font-size: 1.05rem;
-            line-height: 1.78;
-            color: rgba(255, 255, 255, 0.68);
+            line-height: 1.75;
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
             max-width: 500px;
             margin-bottom: 2.25rem;
             opacity: 0;
@@ -263,8 +297,8 @@
         }
 
         .hv5-sub strong {
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 600;
+            color: #ffffff;
+            font-weight: 700;
         }
 
         @keyframes hv5FadeUp {
@@ -331,23 +365,23 @@
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            background: rgba(255, 255, 255, 0.07);
-            color: rgba(255, 255, 255, 0.88);
+            background: rgba(12, 32, 22, 0.55);
+            color: #ffffff;
             font-family: var(--font-body);
             font-weight: 700;
             font-size: 0.925rem;
             padding: 0.9rem 2.1rem;
             border-radius: 999px;
             text-decoration: none;
-            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
             backdrop-filter: blur(8px);
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .hv5-btn-ghost:hover {
-            background: rgba(255, 255, 255, 0.13);
-            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.55);
             transform: translateY(-3px);
             color: white;
         }
@@ -367,7 +401,7 @@
             align-items: center;
             gap: 6px;
             font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(255, 255, 255, 0.88);
             font-weight: 600;
         }
 
@@ -1589,7 +1623,7 @@
             position: relative;
             background: #ffffff;
             width: 100%;
-            max-width: 580px;
+            max-width: 680px;
             max-height: 92vh;
             border-radius: 20px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.15);
@@ -1699,10 +1733,10 @@
         .gcf-appeal-img {
             width: 100%;
             height: auto;
-            max-height: calc(85vh - 200px);
-            object-fit: contain;
+            max-height: none;
             display: block;
             margin: 0 auto;
+            border-radius: 10px;
             transition: transform 0.3s ease;
         }
 
@@ -1817,8 +1851,423 @@
 
         @media (min-width: 641px) and (max-width: 1024px) {
             .gcf-appeal-modal-dialog {
-                max-width: 540px;
+                max-width: 620px;
                 max-height: 90vh;
+            }
+        }
+
+        /* ---------- LATEST FIELD GALLERY (17 IMAGES) ---------- */
+        .latest-gallery-showcase {
+            margin-top: 3.5rem;
+            padding-top: 3rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .latest-gallery-topbar {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (min-width: 900px) {
+            .latest-gallery-topbar {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .latest-gallery-heading h3 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 3vw, 2.05rem);
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .latest-gallery-heading h3 span {
+            color: var(--secondary);
+            font-style: italic;
+        }
+
+        .latest-gallery-heading p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        .latest-gallery-filters {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 0.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+
+        .latest-gallery-filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .lg-filter-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lg-filter-btn:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .lg-filter-btn.active {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.22);
+        }
+
+        .latest-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem;
+        }
+
+        @media (min-width: 640px) {
+            .latest-gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.15rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .latest-gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.25rem;
+            }
+        }
+
+        .lg-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(28, 25, 23, 0.04);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            text-align: left;
+            padding: 0;
+        }
+
+        .lg-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 32px rgba(4, 120, 87, 0.12);
+            border-color: rgba(4, 120, 87, 0.35);
+        }
+
+        .lg-card.is-hidden {
+            display: none;
+        }
+
+        .lg-card-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #14221a;
+            overflow: hidden;
+        }
+
+        .lg-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lg-card-media.contain img {
+            object-fit: contain;
+        }
+
+        .lg-card:hover .lg-card-media img {
+            transform: scale(1.05);
+        }
+
+        .lg-card-num {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(15, 26, 20, 0.78);
+            backdrop-filter: blur(6px);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+        }
+
+        .lg-card-zoom {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .lg-card:hover .lg-card-zoom {
+            background: var(--secondary);
+            color: #ffffff;
+        }
+
+        .lg-card-body {
+            padding: 0.75rem 0.85rem 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+
+        .lg-card-cat {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--secondary);
+        }
+
+        .lg-card-title {
+            font-family: var(--font-heading);
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.25;
+            margin: 0;
+        }
+
+        .lg-card-caption {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            line-height: 1.4;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        @media (max-width: 639px) {
+            .latest-gallery-showcase {
+                margin-top: 2.25rem;
+                padding-top: 2rem;
+            }
+            .lg-card-body {
+                padding: 0.6rem 0.65rem 0.7rem;
+            }
+            .lg-card-title {
+                font-size: 0.82rem;
+            }
+            .lg-card-caption {
+                display: none;
+            }
+        }
+
+        /* ---------- DONOR GRATITUDE SPOTLIGHT (THANK YOU ARUN-DA) ---------- */
+        .thankyou-section {
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 48%, #f0fdf4 100%);
+            padding: 4.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thankyou-card {
+            background: #ffffff;
+            border: 1px solid rgba(217, 119, 6, 0.22);
+            border-radius: 24px;
+            box-shadow: 0 18px 45px rgba(28, 25, 23, 0.06);
+            padding: 1.75rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 960px) {
+            .thankyou-card {
+                grid-template-columns: 1fr 1.15fr;
+                padding: 2.5rem;
+                gap: 2.5rem;
+            }
+        }
+
+        .thankyou-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(217, 119, 6, 0.12);
+            color: #b45309;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.38rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+
+        .thankyou-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.18;
+            margin-bottom: 1rem;
+        }
+
+        .thankyou-title span {
+            color: var(--secondary);
+            font-style: italic;
+        }
+
+        .thankyou-text p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+
+        .thankyou-highlight-box {
+            background: linear-gradient(135deg, rgba(4, 120, 87, 0.07) 0%, rgba(217, 119, 6, 0.08) 100%);
+            border-left: 4px solid var(--brand-accent);
+            border-radius: 0 14px 14px 0;
+            padding: 1rem 1.15rem;
+            margin: 1rem 0 0;
+        }
+
+        .thankyou-highlight-quote {
+            font-family: var(--font-heading);
+            font-size: 1.06rem;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--primary);
+            margin-bottom: 0.35rem !important;
+        }
+
+        .thankyou-signature {
+            font-size: 0.8rem !important;
+            font-weight: 800;
+            color: var(--secondary) !important;
+            letter-spacing: 0.02em;
+            margin-bottom: 0 !important;
+        }
+
+        .thankyou-stage-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1600 / 760;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #14221a;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+            cursor: pointer;
+        }
+
+        .thankyou-stage-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            transition: opacity 0.25s ease, transform 0.5s ease;
+        }
+
+        .thankyou-stage-wrap:hover .thankyou-stage-img {
+            transform: scale(1.02);
+        }
+
+        .thankyou-stage-top {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .thankyou-thumbs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        @media (min-width: 640px) {
+            .thankyou-thumbs-grid {
+                grid-template-columns: repeat(7, 1fr);
+            }
+        }
+
+        .ty-thumb-btn {
+            border: 2px solid transparent;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 0;
+            aspect-ratio: 16 / 9;
+            background: #14221a;
+            cursor: pointer;
+            opacity: 0.65;
+            transition: all 0.2s ease;
+        }
+
+        .ty-thumb-btn:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+        }
+
+        .ty-thumb-btn.active {
+            opacity: 1;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+        }
+
+        .ty-thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        @media (max-width: 639px) {
+            .thankyou-section {
+                padding: 2.75rem 0;
+            }
+            .thankyou-card {
+                padding: 1.15rem;
+                gap: 1.25rem;
+                border-radius: 18px;
             }
         }
     </style>
@@ -1911,6 +2360,7 @@
                 <ul class="nav-list">
                     <li><a href="index.html" class="nav-link active">Home</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="executive-committee.html" class="nav-link">Committee</a></li>
                     <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
                     <li><a href="donate.html" class="nav-link">Donate</a></li>
                     <li><a href="chakma.html" class="nav-link">Chakma</a></li>
@@ -1991,8 +2441,14 @@
         ================================================ -->
         <section id="home" class="hero-v5" aria-label="Hero Section">
 
-            <!-- Background layers -->
-            <div class="hero-bg-photo" aria-hidden="true"></div>
+            <!-- Background layers (5 synced auto-changing hero photos) -->
+            <div class="hero-bg-photo" aria-hidden="true">
+                <div class="hero-bg-layer active" style="background-image: url('assets/images/hero/hero-banner.jpg');"></div>
+                <div class="hero-bg-layer" style="background-image: url('assets/images/hero/hero-slide-2.jpg');"></div>
+                <div class="hero-bg-layer" style="background-image: url('assets/images/hero/hero-slide-3.jpg');"></div>
+                <div class="hero-bg-layer" style="background-image: url('assets/images/hero/hero-slide-4.jpg');"></div>
+                <div class="hero-bg-layer" style="background-image: url('assets/images/hero/hero-slide-5.jpg');"></div>
+            </div>
             <div class="hero-overlay" aria-hidden="true"></div>
             <div class="hero-grid-lines" aria-hidden="true"></div>
             <div class="hero-colour-sweep" aria-hidden="true"></div>
@@ -2061,11 +2517,11 @@
                         <!-- Main image card (now a slider) -->
                         <div class="hv5-main-card">
                             <div class="hero-slider-container">
-                                <!-- Slide 1 (Featured Founder & Children) -->
+                                <!-- Slide 1 -->
                                 <div class="hero-slide active">
-                                    <img src="assets/images/hero/mailProfile.jpeg"
-                                        alt="Mr. Sudip Chakma with Chakma tribal children in Mizoram"
-                                        style="object-position: center top;">
+                                    <img src="assets/images/hero/hero-banner.jpg"
+                                        alt="Chakma schoolchildren smiling and learning in open-air Mizoram hillside school"
+                                        style="object-position: 68% center;">
                                     <div class="hv5-card-strip">
                                         <div>
                                             <div class="hv5-card-label">Our Mission</div>
@@ -2076,8 +2532,9 @@
                                 </div>
                                 <!-- Slide 2 -->
                                 <div class="hero-slide">
-                                    <img src="assets/images/projects/enhanc1.jpg"
-                                        alt="GCF volunteers working with Chakma children">
+                                    <img src="assets/images/hero/hero-slide-2.jpg"
+                                        alt="Local mentors reading storybooks with Chakma children outdoors in Mizoram"
+                                        style="object-position: 65% center;">
                                     <div class="hv5-card-strip">
                                         <div>
                                             <div class="hv5-card-label">Field Action</div>
@@ -2088,20 +2545,22 @@
                                 </div>
                                 <!-- Slide 3 -->
                                 <div class="hero-slide">
-                                    <img src="assets/images/projects/enhanc2.jpg"
-                                        alt="Rural children studying in Mizoram">
+                                    <img src="assets/images/hero/hero-slide-3.jpg"
+                                        alt="Crystal-clear highland spring water flowing at a village community tap in Mizoram"
+                                        style="object-position: 65% center;">
                                     <div class="hv5-card-strip">
                                         <div>
                                             <div class="hv5-card-label">Clean Water</div>
-                                            <div class="hv5-card-value">Gravity Aqueducts</div>
+                                            <div class="hv5-card-value">Highland Spring Taps</div>
                                         </div>
                                         <span class="hv5-card-badge">Infrastructure</span>
                                     </div>
                                 </div>
                                 <!-- Slide 4 -->
                                 <div class="hero-slide">
-                                    <img src="assets/images/projects/gcf_images.jpeg"
-                                        alt="Global Compassion Academy school fundraising appeal poster">
+                                    <img src="assets/images/hero/hero-slide-4.jpg"
+                                        alt="Sunlit rural community school nestled in green hills of Mizoram"
+                                        style="object-position: 68% center;">
                                     <div class="hv5-card-strip">
                                         <div>
                                             <div class="hv5-card-label">School Vision</div>
@@ -2112,8 +2571,9 @@
                                 </div>
                                 <!-- Slide 5 -->
                                 <div class="hero-slide">
-                                    <img src="assets/images/projects/enhanc4.jpeg"
-                                        alt="Rural tribal children in village school assembly and classroom">
+                                    <img src="assets/images/hero/hero-slide-5.jpg"
+                                        alt="Joyful Chakma tribal students raising hands in sunlit Mizoram classroom"
+                                        style="object-position: 68% center;">
                                     <div class="hv5-card-strip">
                                         <div>
                                             <div class="hv5-card-label">Field Learning</div>
@@ -2570,6 +3030,328 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Latest Field Moments & Community Gallery (17 Photos) -->
+                <div class="latest-gallery-showcase" id="latest-field-gallery">
+                    <div class="latest-gallery-topbar">
+                        <div class="latest-gallery-heading">
+                            <span class="sec-eyebrow" style="background:rgba(217,119,6,0.12); color:#b45309; margin-bottom:0.5rem;">
+                                <i class="fas fa-images"></i> Latest Field Gallery · 17 Photos
+                            </span>
+                            <h3>Recent Outreach, Relief &amp; <span>School Mission</span></h3>
+                            <p>Tap any photo to open fullscreen view and browse all 17 latest community highlights.</p>
+                        </div>
+
+                        <div class="latest-gallery-filters" role="tablist" aria-label="Filter latest photos">
+                            <button type="button" class="lg-filter-btn active" data-lg-filter="all">All (17)</button>
+                            <button type="button" class="lg-filter-btn" data-lg-filter="relief">School &amp; Relief (6)</button>
+                            <button type="button" class="lg-filter-btn" data-lg-filter="awareness">Awareness &amp; Youth (7)</button>
+                            <button type="button" class="lg-filter-btn" data-lg-filter="mission">Charity School (4)</button>
+                        </div>
+                    </div>
+
+                    <div class="latest-gallery-grid" id="latestGalleryGrid">
+                        <button type="button" class="lg-card" data-lg-cat="mission" data-lg-idx="0">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/1.jpeg" alt="GCF team surveying hillside site for value-based charity school" style="object-position: center 45%;" loading="lazy">
+                                <span class="lg-card-num">01</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Charity School</span>
+                                <h4 class="lg-card-title">Charity School Site Survey</h4>
+                                <p class="lg-card-caption">GCF team surveying the proposed hillside site for a value-based charity school.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="awareness" data-lg-idx="1">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/2.jpeg" alt="Smiling Chakma tribal children in rural village" style="object-position: center 35%;" loading="lazy">
+                                <span class="lg-card-num">02</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Awareness &amp; Youth</span>
+                                <h4 class="lg-card-title">Village Children of Tuichawng</h4>
+                                <p class="lg-card-caption">Chakma tribal children in a remote rural village surrounded by bamboo homes.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="relief" data-lg-idx="2">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/3.jpeg" alt="Students, parents and volunteers at PM Shri Govt. Primary School Tuichawng" style="object-position: center 35%;" loading="lazy">
+                                <span class="lg-card-num">03</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">School &amp; Relief</span>
+                                <h4 class="lg-card-title">PM Shri Govt. P/S Tuichawng</h4>
+                                <p class="lg-card-caption">Students, parents, teachers, and volunteers gathered at Tuichawng Primary School.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="awareness" data-lg-idx="3">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/4.jpeg" alt="Young rural children outside bamboo homes in Mizoram" style="object-position: center 35%;" loading="lazy">
+                                <span class="lg-card-num">04</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Awareness &amp; Youth</span>
+                                <h4 class="lg-card-title">Remote Village Outreach</h4>
+                                <p class="lg-card-caption">Reaching underserved children in remote settlements who need safe school access.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="mission" data-lg-idx="4">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/5.jpeg" alt="GCF leadership team outside Global Compassion Foundation office" style="object-position: center 35%;" loading="lazy">
+                                <span class="lg-card-num">05</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Charity School</span>
+                                <h4 class="lg-card-title">GCF Leadership &amp; Team</h4>
+                                <p class="lg-card-caption">Team members united at the Global Compassion Foundation office in Tuichawng.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="awareness" data-lg-idx="5">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/6.jpeg" alt="Mr. Rakesh Kumar Chakma addressing Education Awareness Campaign at Tuichawng" style="object-position: center 20%;" loading="lazy">
+                                <span class="lg-card-num">06</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Awareness &amp; Youth</span>
+                                <h4 class="lg-card-title">Education Awareness Drive</h4>
+                                <p class="lg-card-caption">General Secretary Mr. Rakesh Kumar Chakma speaking to families at Tuichawng.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="awareness" data-lg-idx="6">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/7.jpeg" alt="President Mr. Sudip Chakma speaking at PM Shri Govt. P/S Tuichawng" style="object-position: 30% 25%;" loading="lazy">
+                                <span class="lg-card-num">07</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Awareness &amp; Youth</span>
+                                <h4 class="lg-card-title">President's School Address</h4>
+                                <p class="lg-card-caption">Mr. Sudip Chakma addressing the Education Awareness Campaign at PM Shri Govt. P/S.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="awareness" data-lg-idx="7">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/8.jpeg" alt="Vice-President Mr. Lokhi Mongol Chakma addressing community gathering" style="object-position: center 18%;" loading="lazy">
+                                <span class="lg-card-num">08</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Awareness &amp; Youth</span>
+                                <h4 class="lg-card-title">Community Leadership Talk</h4>
+                                <p class="lg-card-caption">Vice-President Mr. Lokhi Mongol Chakma engaging parents and children outdoors.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="relief" data-lg-idx="8">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/9.jpeg" alt="Students holding new school sweaters with GCF volunteers" style="object-position: center 35%;" loading="lazy">
+                                <span class="lg-card-num">09</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">School &amp; Relief</span>
+                                <h4 class="lg-card-title">School Sweater Distribution</h4>
+                                <p class="lg-card-caption">Students holding warm school sweaters alongside GCF volunteers and teachers.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="mission" data-lg-idx="9">
+                            <div class="lg-card-media contain">
+                                <img src="assets/images/latest Images/10.jpeg" alt="Every Child Deserves a Chance to Learn - Toijongpul Village school appeal" loading="lazy">
+                                <span class="lg-card-num">10</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Charity School</span>
+                                <h4 class="lg-card-title">Toijongpul School Appeal</h4>
+                                <p class="lg-card-caption">Every Child Deserves a Chance to Learn — charitable school appeal for Toijongpul Village.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="relief" data-lg-idx="10">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/11.jpeg" alt="Distributing warm school sweaters to students in classroom" style="object-position: center 45%;" loading="lazy">
+                                <span class="lg-card-num">11</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">School &amp; Relief</span>
+                                <h4 class="lg-card-title">Winter Uniform Support</h4>
+                                <p class="lg-card-caption">Handing out warm blue school sweaters to lined-up students in Tuichawng.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="mission" data-lg-idx="11">
+                            <div class="lg-card-media contain">
+                                <img src="assets/images/latest Images/12.jpeg" alt="Fundraiser poster to build a charitable school for Chakma tribal children" loading="lazy">
+                                <span class="lg-card-num">12</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Charity School</span>
+                                <h4 class="lg-card-title">Charitable School Fundraiser</h4>
+                                <p class="lg-card-caption">Building a residential school (Nursery to Grade 10) for underserved Chakma children.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="relief" data-lg-idx="12">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/13.jpeg" alt="Classroom winter sweater distribution drive at Tuichawng" style="object-position: center 45%;" loading="lazy">
+                                <span class="lg-card-num">13</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">School &amp; Relief</span>
+                                <h4 class="lg-card-title">Classroom Relief Drive</h4>
+                                <p class="lg-card-caption">Volunteers distributing warm sweaters to primary students during winter.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="awareness" data-lg-idx="13">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/14.jpeg" alt="Community mothers and parents awareness meeting inside school" style="object-position: center 40%;" loading="lazy">
+                                <span class="lg-card-num">14</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Awareness &amp; Youth</span>
+                                <h4 class="lg-card-title">Parents &amp; Mothers Meeting</h4>
+                                <p class="lg-card-caption">Village mothers and guardians meeting inside a classroom to support schooling.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="relief" data-lg-idx="14">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/15.jpeg" alt="Free distribution of woollen shawls at Tuichawng Primary School" style="object-position: center 25%;" loading="lazy">
+                                <span class="lg-card-num">15</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">School &amp; Relief</span>
+                                <h4 class="lg-card-title">Woollen Shawl Distribution</h4>
+                                <p class="lg-card-caption">Free woollen shawls distributed at Tuichawng Primary School, donated by Mr. Arun-Da (USA).</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="awareness" data-lg-idx="15">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/16.jpeg" alt="Mentor reading and interacting with village children outdoors" style="object-position: center 35%;" loading="lazy">
+                                <span class="lg-card-num">16</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">Awareness &amp; Youth</span>
+                                <h4 class="lg-card-title">Outdoor Child Mentorship</h4>
+                                <p class="lg-card-caption">Mentor reading and engaging closely with village children during an outdoor session.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" class="lg-card" data-lg-cat="relief" data-lg-idx="16">
+                            <div class="lg-card-media">
+                                <img src="assets/images/latest Images/17.jpeg" alt="Prize distribution ceremony at PM Shri Govt. P/S Tuichawng" style="object-position: center 30%;" loading="lazy">
+                                <span class="lg-card-num">17</span>
+                                <span class="lg-card-zoom"><i class="fas fa-expand-alt"></i></span>
+                            </div>
+                            <div class="lg-card-body">
+                                <span class="lg-card-cat">School &amp; Relief</span>
+                                <h4 class="lg-card-title">Prize Distribution Event</h4>
+                                <p class="lg-card-caption">School prize distribution event motivating young students at PM Shri Govt. P/S Tuichawng.</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================
+             SECTION 7B — DONOR GRATITUDE SPOTLIGHT (THANK YOU ARUN-DA)
+        ================================================ -->
+        <section id="thank-you-arun-da" class="thankyou-section reveal">
+            <div class="container">
+                <div class="thankyou-card">
+                    <div class="thankyou-text">
+                        <span class="thankyou-pill"><i class="fas fa-heart"></i> Handwritten Gratitude · 7 Photos</span>
+                        <h2 class="thankyou-title">A Heartfelt Thank You <span>from Our Children</span></h2>
+                        <p>
+                            The children of our school have expressed their heartfelt gratitude to our kind donor, Arun-da, through a special message written in their own handwriting.
+                        </p>
+                        <p>
+                            His generous support has brought encouragement, happiness and renewed hope to our young learners. Their simple words reflect something meaningful: education is their hope for a brighter future.
+                        </p>
+                        <p>
+                            Global Compassion Foundation sincerely appreciates his kindness and continued support.
+                        </p>
+                        <div class="thankyou-highlight-box">
+                            <p class="thankyou-highlight-quote">
+                                "Thank you, Arun-da, for believing in our children's dreams."
+                            </p>
+                            <p class="thankyou-signature">
+                                Global Compassion Foundation (GCF) – Compassion in Action.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="thankyou-stage-wrap" id="thankyou-stage-wrap" title="Click to enlarge handwritten thank-you photo">
+                            <img src="assets/images/thankyou/1.jpeg"
+                                alt="Student holding handwritten Thank You Arun-da message in front of You Inspire Our Future blackboard"
+                                class="thankyou-stage-img" id="thankyou-stage-img">
+                            <div class="thankyou-stage-top">
+                                <span class="update-photo-count-badge">
+                                    <i class="fas fa-envelope-open-text"></i> <span id="ty-current-num">1</span> / 7
+                                </span>
+                                <span class="update-zoom-hint">
+                                    <i class="fas fa-expand-alt"></i> Click to Enlarge
+                                </span>
+                            </div>
+                            <div class="update-stage-nav">
+                                <button type="button" class="update-stage-btn" id="ty-prev-btn" aria-label="Previous thank you photo">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button type="button" class="update-stage-btn" id="ty-next-btn" aria-label="Next thank you photo">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="thankyou-thumbs-grid" id="thankyou-thumbs">
+                            <button type="button" class="ty-thumb-btn active" data-ty-idx="0" aria-label="View thank you photo 1">
+                                <img src="assets/images/thankyou/1.jpeg" alt="Student holding handwritten Thank You Arun-da card 1" loading="lazy">
+                            </button>
+                            <button type="button" class="ty-thumb-btn" data-ty-idx="1" aria-label="View thank you photo 2">
+                                <img src="assets/images/thankyou/2.jpeg" alt="Students holding handwritten Thank You Arun-da cards 2" loading="lazy">
+                            </button>
+                            <button type="button" class="ty-thumb-btn" data-ty-idx="2" aria-label="View thank you photo 3">
+                                <img src="assets/images/thankyou/3.jpeg" alt="Seven schoolchildren displaying handwritten Thank You Arun-da letters" loading="lazy">
+                            </button>
+                            <button type="button" class="ty-thumb-btn" data-ty-idx="3" aria-label="View thank you photo 4">
+                                <img src="assets/images/thankyou/4.jpeg" alt="Three girls holding handwritten Thank You Arun-da notes" loading="lazy">
+                            </button>
+                            <button type="button" class="ty-thumb-btn" data-ty-idx="4" aria-label="View thank you photo 5">
+                                <img src="assets/images/thankyou/5.jpeg" alt="Student holding colorful Thank You Arun-da letter in classroom" loading="lazy">
+                            </button>
+                            <button type="button" class="ty-thumb-btn" data-ty-idx="5" aria-label="View thank you photo 6">
+                                <img src="assets/images/thankyou/6.jpeg" alt="Student with handwritten Thank You Arun-da note in front of blackboard" loading="lazy">
+                            </button>
+                            <button type="button" class="ty-thumb-btn" data-ty-idx="6" aria-label="View thank you photo 7">
+                                <img src="assets/images/thankyou/7.jpeg" alt="Student sharing Thank You Arun-da message bringing smiles and hope" loading="lazy">
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -2634,7 +3416,7 @@
                         <h3 class="cta-card-title">Make a Donation</h3>
                         <p class="cta-card-desc">100% of your contributions directly support school kits and field projects. You can also give via our verified crowdfunding campaign.</p>
                         <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto;">
-                            <a href="http://m-lp.co/economic-16?utm_medium=campaign_page_share&utm_source=copy" target="_blank" rel="noopener noreferrer" class="cta-btn-amber" style="background: #b45309;">
+                            <a href="https://milaap.org/fundraisers/support-child-of-economically-disadvantaged-families-chakma-community?co=true" target="_blank" rel="noopener noreferrer" class="cta-btn-amber" style="background: #b45309;">
                                 <i class="fas fa-hand-holding-heart"></i> Milaap Fundraiser <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i>
                             </a>
                             <a href="https://www.paypal.com/ncp/payment/W2ST2ZTYUXNJQ" target="_blank" rel="noopener noreferrer" class="cta-btn-amber" style="background: #0070ba;">
@@ -2676,14 +3458,23 @@
     <footer class="site-footer">
         <div class="container">
             <div class="footer-top">
-                <div class="footer-col" style="flex-grow: 1.5;">
-                    <a href="index.html" class="logo-link" style="display: inline-flex; margin-bottom: 1rem;">
-                        <img src="assets/images/hero/logo.png" alt="Global Compassion Foundation Logo" style="height: 56px; width: auto;" loading="lazy">
+                <!-- Brand & Mission -->
+                <div class="footer-col footer-brand-col">
+                    <a href="index.html" class="footer-brand-header">
+                        <img src="assets/images/hero/logo.png" alt="Global Compassion Foundation Logo" loading="lazy">
+                        <div>
+                            <span class="footer-brand-title">Global Compassion Foundation</span>
+                            <span class="footer-brand-tagline">Compassion in Action</span>
+                        </div>
                     </a>
-                    <p style="font-size: var(--text-sm); line-height: 1.6; color: var(--text-light);">
-                        A grassroots non-profit initiative supporting Chakma tribal children with education, mentorship, and community development from Tuichawng Village, Mizoram.
+                    <div class="footer-reg-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Reg. No. MSR 1854 · Mizoram, India</span>
+                    </div>
+                    <p>
+                        A grassroots non-profit initiative empowering Chakma tribal children through quality education, mentorship, clean water, and sustainable community upliftment.
                     </p>
-                    <div class="social-links" style="margin-top: 0.75rem;">
+                    <div class="social-links" style="margin-top: 0.9rem;">
                         <a href="https://www.facebook.com/share/1D7DtNhzAA/" target="_blank" rel="noopener noreferrer"
                             class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="https://www.youtube.com/@gcf_global" target="_blank" rel="noopener noreferrer"
@@ -2696,41 +3487,63 @@
                                 class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
+
+                <!-- Column 1: Organization -->
                 <div class="footer-col">
-                    <h3>Quick Links</h3>
+                    <h3>Organization</h3>
                     <ul class="footer-links-list">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
-                        <li><a href="#latest-updates">Field Updates</a></li>
-                        <li><a href="volunteer.html">Volunteer</a></li>
-                        <li><a href="donate.html">Donate</a></li>
-                        <li><a href="chakma.html">Chakma People</a></li>
-                        <li><a href="education.html">Education</a></li>
-                        <li><a href="opportunities.html">Opportunities &amp; Scholarships</a></li>
-                        <li><a href="partners.html">Partners</a></li>
+                        <li><a href="executive-committee.html">Executive Committee</a></li>
+                        <li><a href="partners.html">Partners &amp; Affiliations</a></li>
                         <li><a href="certificates.html">Certificates &amp; Recognition</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Programs & Impact -->
+                <div class="footer-col">
+                    <h3>Programs &amp; Impact</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="chakma.html">Chakma People</a></li>
                         <li><a href="mizoram.html">About Mizoram</a></li>
+                        <li><a href="index.html#latest-updates">Field Updates</a></li>
                         <li><a href="story.html">Success Stories</a></li>
                     </ul>
                 </div>
+
+                <!-- Column 3: Get Involved -->
                 <div class="footer-col">
-                    <h3>Our Programs</h3>
+                    <h3>Get Involved</h3>
                     <ul class="footer-links-list">
-                        <li><a href="about.html">Global Compassion Academy</a></li>
-                        <li><a href="about.html">After-School Learning</a></li>
-                        <li><a href="about.html">English Practice Program</a></li>
-                        <li><a href="chakma.html">Chakma Script Classes</a></li>
-                        <li><a href="volunteer.html">Mentorship Initiative</a></li>
+                        <li><a href="donate.html">Donate Now</a></li>
+                        <li><a href="volunteer.html">Volunteer</a></li>
+                        <li><a href="opportunities.html">Opportunities &amp; Scholarships</a></li>
+                        <li><a href="index.html#thank-you-arun-da">Children's Thank You</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
-                <div class="footer-col">
+
+                <!-- Column 4: Contact -->
+                <div class="footer-col footer-contact-col">
                     <h3>Contact</h3>
-                    <p><i class="fas fa-map-marker-alt" style="color: var(--brand-accent); margin-right: 6px;"></i>
-                        Tuichawng Village, Lunglei District, Mizoram, India</p>
-                    <p><i class="fas fa-envelope" style="color: var(--brand-accent); margin-right: 6px;"></i>
-                        president.gcf.024@gmail.com</p>
-                    <p><i class="fas fa-phone" style="color: var(--brand-accent); margin-right: 6px;"></i> +91 9612602899</p>
+                    <div class="footer-contact-list">
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tuichawng Village, Lunglei District, Mizoram, India – 796751</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:president.gcf.024@gmail.com">president.gcf.024@gmail.com</a>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:+919612602899">+91 9612602899</a>
+                        </div>
+                    </div>
+                    <a href="donate.html" class="footer-cta-pill">
+                        <i class="fas fa-heart"></i> Support Our Mission
+                    </a>
                 </div>
             </div>
 
@@ -2740,31 +3553,23 @@
                 <div class="counter-container">
                     <div class="counter-info">
                         <h4><i class="fas fa-chart-line"></i> Engagement Analytics Hub</h4>
-                        <p>Real-time digital footprint & community reach metrics</p>
+                        <p>Real-time digital footprint &amp; community reach metrics</p>
                     </div>
                     <div class="counter-stats-grid">
-                        <!-- Card 1: Total Hits -->
                         <div class="counter-card" title="Total accumulated visits from global supporters">
                             <span class="counter-card-icon"><i class="fas fa-globe-asia"></i></span>
                             <span class="counter-label">Total GCF Visits</span>
-                            <div class="digital-digits-wrapper" id="total-visits-digits">
-                                <!-- Generated by JavaScript: digit-boxes -->
-                            </div>
+                            <div class="digital-digits-wrapper" id="total-visits-digits"></div>
                         </div>
-
-                        <!-- Card 2: Session Views -->
                         <div class="counter-card" title="Number of pages you've visited during this browsing session">
                             <span class="counter-card-icon"><i class="fas fa-route"></i></span>
                             <span class="counter-label">Your GCF Footprint</span>
-                            <div class="digital-digits-wrapper" id="session-views-digits">
-                                <!-- Generated by JavaScript: digit-boxes -->
-                            </div>
+                            <div class="digital-digits-wrapper" id="session-views-digits"></div>
                         </div>
                     </div>
-
-                    <!-- Interactive Action button -->
                     <div class="pulse-button-wrapper">
-                        <button class="btn-pulse" id="btn-support-pulse" title="Send a heartbeat pulse to GCF servers to show your support!">
+                        <button class="btn-pulse" id="btn-support-pulse"
+                            title="Send a heartbeat pulse to GCF servers to show your support!">
                             <span>Send Support Pulse</span>
                             <i class="fas fa-heartbeat heartbeat-icon"></i>
                         </button>
@@ -2773,11 +3578,11 @@
             </div>
 
             <div class="footer-bottom">
-                <p style="color: var(--text-light); font-size: var(--text-xs); margin-bottom: 0.25rem;">
+                <p style="margin: 0;">
                     &copy; <span id="copyright-year">2026</span> Global Compassion Foundation. All rights reserved.
                 </p>
-                <p style="color: var(--text-light); font-size: var(--text-xs); margin-bottom: 0;">
-                    Registered NGO · Tuichawng, Mizoram, India
+                <p style="margin: 0;">
+                    Registered NGO · Mizoram Societies Registration Act, 2005 · Tuichawng, India
                 </p>
             </div>
         </div>
@@ -2809,6 +3614,66 @@
                 </button>
             </div>
         </div>
+        <div class="gcf-lightbox-footer" id="modal-caption"></div>
+    </div>
+
+    <!-- Fullscreen Lightbox Modal for Latest 17-Photo Gallery -->
+    <div class="gcf-lightbox-modal" id="latest-gallery-lightbox" role="dialog" aria-modal="true" aria-label="Latest Field Gallery Lightbox">
+        <div class="gcf-lightbox-header">
+            <div class="gcf-lightbox-title">
+                <i class="fas fa-images" style="color:#34d399;"></i>
+                <span id="lg-modal-title">Latest Field Gallery</span>
+                <span class="gcf-lightbox-counter" id="lg-modal-counter">1 / 17</span>
+            </div>
+            <button type="button" class="gcf-lightbox-close" id="lg-modal-close" aria-label="Close fullscreen view">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="gcf-lightbox-body">
+            <div class="gcf-lightbox-img-wrapper">
+                <img src="assets/images/latest Images/1.jpeg" alt="Latest Field Gallery Photo" class="gcf-lightbox-img" id="lg-modal-img">
+            </div>
+            <div class="gcf-lightbox-nav">
+                <button type="button" class="gcf-lightbox-btn" id="lg-modal-prev" aria-label="Previous photo">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button type="button" class="gcf-lightbox-btn" id="lg-modal-next" aria-label="Next photo">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="gcf-lightbox-footer" id="lg-modal-caption"></div>
+    </div>
+
+    <!-- Fullscreen Lightbox Modal for Handwritten Thank You Photos -->
+    <div class="gcf-lightbox-modal" id="thankyou-lightbox" role="dialog" aria-modal="true" aria-label="Children Thank You Photo Lightbox">
+        <div class="gcf-lightbox-header">
+            <div class="gcf-lightbox-title">
+                <i class="fas fa-heart" style="color:#fbbf24;"></i>
+                <span>A Heartfelt Thank You from Our Children</span>
+                <span class="gcf-lightbox-counter" id="ty-modal-counter">1 / 7</span>
+            </div>
+            <button type="button" class="gcf-lightbox-close" id="ty-modal-close" aria-label="Close fullscreen view">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="gcf-lightbox-body">
+            <div class="gcf-lightbox-img-wrapper">
+                <img src="assets/images/thankyou/1.jpeg" alt="Thank you Arun-da handwritten note" class="gcf-lightbox-img" id="ty-modal-img">
+            </div>
+            <div class="gcf-lightbox-nav">
+                <button type="button" class="gcf-lightbox-btn" id="ty-modal-prev" aria-label="Previous thank you photo">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button type="button" class="gcf-lightbox-btn" id="ty-modal-next" aria-label="Next thank you photo">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="gcf-lightbox-footer" id="ty-modal-caption">Thank you, Arun-da, for believing in our children's dreams.</div>
+    </div>
 
     <!-- ================================================
          POPUP APPEAL MODAL (Displays on Website Load)
@@ -2829,14 +3694,14 @@
 
             <!-- Scrollable Modal Body -->
             <div class="gcf-appeal-modal-body">
-                <a href="http://m-lp.co/economic-16?utm_medium=campaign_page_share&utm_source=copy" target="_blank" rel="noopener noreferrer" title="Click to view and donate on Milaap" class="gcf-appeal-img-link">
+                <a href="https://milaap.org/fundraisers/support-child-of-economically-disadvantaged-families-chakma-community?co=true" target="_blank" rel="noopener noreferrer" title="Click to view and donate on Milaap" class="gcf-appeal-img-link">
                     <img src="assets/images/appeal/appelData.jpeg" alt="Fundraising Appeal - Help Bring Education and Hope to Chakma Children in Remote Villages of Mizoram" class="gcf-appeal-img" loading="eager">
                 </a>
             </div>
 
             <!-- Sticky Action Footer -->
             <div class="gcf-appeal-modal-footer">
-                <a href="http://m-lp.co/economic-16?utm_medium=campaign_page_share&utm_source=copy" target="_blank" rel="noopener noreferrer" class="gcf-appeal-btn-donate">
+                <a href="https://milaap.org/fundraisers/support-child-of-economically-disadvantaged-families-chakma-community?co=true" target="_blank" rel="noopener noreferrer" class="gcf-appeal-btn-donate">
                     <i class="fas fa-hand-holding-heart"></i> Donate on Milaap Fundraiser <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
                 <a href="https://www.paypal.com/ncp/payment/W2ST2ZTYUXNJQ" target="_blank" rel="noopener noreferrer" class="gcf-appeal-btn-alt" style="border-color: #0070ba; color: #0070ba; background: #f0f7fc;">
@@ -2856,8 +3721,9 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
-            // ---- Hero Image Slider ----
+            // ---- Hero Image Slider + Synced Background Crossfade ----
             const heroSlides = document.querySelectorAll('.hero-slide');
+            const heroBgLayers = document.querySelectorAll('.hero-bg-layer');
             const heroDots = document.querySelectorAll('.hero-slider-dot');
             const heroPrevBtn = document.querySelector('.hero-slider-arrow.prev');
             const heroNextBtn = document.querySelector('.hero-slider-arrow.next');
@@ -2867,12 +3733,14 @@
             function showHeroSlide(index) {
                 if (heroSlides.length === 0) return;
                 heroSlides[currentHeroSlide].classList.remove('active');
-                heroDots[currentHeroSlide].classList.remove('active');
+                if (heroDots[currentHeroSlide]) heroDots[currentHeroSlide].classList.remove('active');
+                if (heroBgLayers[currentHeroSlide]) heroBgLayers[currentHeroSlide].classList.remove('active');
 
                 currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
 
                 heroSlides[currentHeroSlide].classList.add('active');
-                heroDots[currentHeroSlide].classList.add('active');
+                if (heroDots[currentHeroSlide]) heroDots[currentHeroSlide].classList.add('active');
+                if (heroBgLayers[currentHeroSlide]) heroBgLayers[currentHeroSlide].classList.add('active');
             }
 
             function startHeroSlideTimer() {
@@ -3050,6 +3918,183 @@
                         closeAppealModal();
                     }
                 });
+            }
+
+            // ---- Latest 17-Image Gallery Filter & Lightbox ----
+            const lgFilterBtns = document.querySelectorAll('[data-lg-filter]');
+            const lgCards = Array.from(document.querySelectorAll('.lg-card'));
+            const lgLightbox = document.getElementById('latest-gallery-lightbox');
+            const lgModalImg = document.getElementById('lg-modal-img');
+            const lgModalTitle = document.getElementById('lg-modal-title');
+            const lgModalCounter = document.getElementById('lg-modal-counter');
+            const lgModalCaption = document.getElementById('lg-modal-caption');
+            const lgModalClose = document.getElementById('lg-modal-close');
+            const lgModalPrev = document.getElementById('lg-modal-prev');
+            const lgModalNext = document.getElementById('lg-modal-next');
+
+            if (lgCards.length > 0 && lgLightbox) {
+                const lgPhotos = lgCards.map(card => {
+                    const img = card.querySelector('img');
+                    const title = card.querySelector('.lg-card-title');
+                    const cap = card.querySelector('.lg-card-caption');
+                    return {
+                        src: img ? img.getAttribute('src') : '',
+                        alt: img ? img.getAttribute('alt') : '',
+                        title: title ? title.textContent : 'Field Moment',
+                        caption: cap ? cap.textContent : ''
+                    };
+                });
+
+                let lgCurrentIdx = 0;
+
+                lgFilterBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const cat = btn.getAttribute('data-lg-filter');
+                        lgFilterBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        lgCards.forEach(card => {
+                            const cardCat = card.getAttribute('data-lg-cat');
+                            card.classList.toggle('is-hidden', cat !== 'all' && cardCat !== cat);
+                        });
+                    });
+                });
+
+                const renderLgModal = (idx) => {
+                    lgCurrentIdx = (idx + lgPhotos.length) % lgPhotos.length;
+                    const item = lgPhotos[lgCurrentIdx];
+                    lgModalImg.src = item.src;
+                    lgModalImg.alt = item.alt;
+                    lgModalTitle.textContent = item.title;
+                    lgModalCaption.textContent = item.caption;
+                    lgModalCounter.textContent = `${lgCurrentIdx + 1} / ${lgPhotos.length}`;
+                };
+
+                const openLgModal = (idx) => {
+                    renderLgModal(idx);
+                    lgLightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                };
+
+                const closeLgModal = () => {
+                    lgLightbox.classList.remove('active');
+                    document.body.style.overflow = '';
+                };
+
+                lgCards.forEach(card => {
+                    card.addEventListener('click', () => {
+                        openLgModal(parseInt(card.getAttribute('data-lg-idx'), 10));
+                    });
+                });
+
+                lgModalClose.addEventListener('click', closeLgModal);
+                lgModalPrev.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    renderLgModal(lgCurrentIdx - 1);
+                });
+                lgModalNext.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    renderLgModal(lgCurrentIdx + 1);
+                });
+                lgLightbox.addEventListener('click', (e) => {
+                    if (e.target === lgLightbox || e.target.classList.contains('gcf-lightbox-body') || e.target.classList.contains('gcf-lightbox-img-wrapper')) {
+                        closeLgModal();
+                    }
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (!lgLightbox.classList.contains('active')) return;
+                    if (e.key === 'Escape') closeLgModal();
+                    if (e.key === 'ArrowLeft') renderLgModal(lgCurrentIdx - 1);
+                    if (e.key === 'ArrowRight') renderLgModal(lgCurrentIdx + 1);
+                });
+            }
+
+            // ---- Children Thank You Gallery & Lightbox (7 Photos) ----
+            const tyStageWrap = document.getElementById('thankyou-stage-wrap');
+            const tyStageImg = document.getElementById('thankyou-stage-img');
+            const tyCurrentNum = document.getElementById('ty-current-num');
+            const tyPrevBtn = document.getElementById('ty-prev-btn');
+            const tyNextBtn = document.getElementById('ty-next-btn');
+            const tyThumbs = Array.from(document.querySelectorAll('.ty-thumb-btn'));
+            const tyLightbox = document.getElementById('thankyou-lightbox');
+            const tyModalImg = document.getElementById('ty-modal-img');
+            const tyModalCounter = document.getElementById('ty-modal-counter');
+            const tyModalClose = document.getElementById('ty-modal-close');
+            const tyModalPrev = document.getElementById('ty-modal-prev');
+            const tyModalNext = document.getElementById('ty-modal-next');
+
+            if (tyStageWrap && tyStageImg && tyThumbs.length > 0) {
+                const tyPhotos = tyThumbs.map(btn => {
+                    const img = btn.querySelector('img');
+                    return {
+                        src: img ? img.getAttribute('src') : '',
+                        alt: img ? img.getAttribute('alt') : ''
+                    };
+                });
+                let tyIdx = 0;
+
+                const updateTyStage = (idx) => {
+                    tyIdx = (idx + tyPhotos.length) % tyPhotos.length;
+                    tyStageImg.src = tyPhotos[tyIdx].src;
+                    tyStageImg.alt = tyPhotos[tyIdx].alt;
+                    tyCurrentNum.textContent = tyIdx + 1;
+                    tyThumbs.forEach((b, i) => b.classList.toggle('active', i === tyIdx));
+                    if (tyLightbox && tyLightbox.classList.contains('active')) {
+                        tyModalImg.src = tyPhotos[tyIdx].src;
+                        tyModalImg.alt = tyPhotos[tyIdx].alt;
+                        tyModalCounter.textContent = `${tyIdx + 1} / ${tyPhotos.length}`;
+                    }
+                };
+
+                tyThumbs.forEach((btn, i) => {
+                    btn.addEventListener('click', () => updateTyStage(i));
+                });
+
+                tyPrevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    updateTyStage(tyIdx - 1);
+                });
+                tyNextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    updateTyStage(tyIdx + 1);
+                });
+
+                if (tyLightbox) {
+                    const openTyModal = () => {
+                        tyModalImg.src = tyPhotos[tyIdx].src;
+                        tyModalImg.alt = tyPhotos[tyIdx].alt;
+                        tyModalCounter.textContent = `${tyIdx + 1} / ${tyPhotos.length}`;
+                        tyLightbox.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    };
+                    const closeTyModal = () => {
+                        tyLightbox.classList.remove('active');
+                        document.body.style.overflow = '';
+                    };
+                    tyStageWrap.addEventListener('click', (e) => {
+                        if (e.target.closest('.update-stage-btn')) return;
+                        openTyModal();
+                    });
+                    tyModalClose.addEventListener('click', closeTyModal);
+                    tyModalPrev.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        updateTyStage(tyIdx - 1);
+                    });
+                    tyModalNext.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        updateTyStage(tyIdx + 1);
+                    });
+                    tyLightbox.addEventListener('click', (e) => {
+                        if (e.target === tyLightbox || e.target.classList.contains('gcf-lightbox-body') || e.target.classList.contains('gcf-lightbox-img-wrapper')) {
+                            closeTyModal();
+                        }
+                    });
+                    document.addEventListener('keydown', (e) => {
+                        if (!tyLightbox.classList.contains('active')) return;
+                        if (e.key === 'Escape') closeTyModal();
+                        if (e.key === 'ArrowLeft') updateTyStage(tyIdx - 1);
+                        if (e.key === 'ArrowRight') updateTyStage(tyIdx + 1);
+                    });
+                }
             }
 
         });
